@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <meta name="description" content="leemoscow. Разрабатываю сайты, лендинги и Telegram-ботов под задачи бизнеса. От идеи и дизайна до рабочего проекта.">
+  <title>leemoscow — сайты и Telegram-боты</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="orbit.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="gallery.js"></script>
+  <script defer src="github.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.79 1.06.79 2.15v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="tiles" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  </svg>
+  <div class="page" id="top">
+    <header>
+      <a class="brand" href="#top"><img src="mark.svg" alt="" width="42" height="42">leemoscow</a>
+      <nav aria-label="Навигация">
+        <button data-projects aria-haspopup="dialog">Мои проекты</button>
+        <a href="#repos"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        <a class="home-link" href="#top" hidden>Главная</a>
+      </nav>
+    </header>
+    <main id="home">
+      <section class="hero" aria-labelledby="headline">
+        <div class="intro">
+          <p class="label">Портфолио <span>/</span> Веб-разработка</p>
+          <h1 id="headline">Сайты<br>и боты <span>под задачи бизнеса</span></h1>
+          <p class="description">От идеи и дизайна до рабочего проекта.</p>
+          <div class="actions">
+            <button class="button primary" id="discuss" aria-haspopup="dialog">Обсудить проект</button>
+            <button class="button" data-projects aria-haspopup="dialog">Мои проекты <svg aria-hidden="true"><use href="#tiles"/></svg></button>
+          </div>
+        </div>
+        <div class="art">
+          <div class="grid">
+            <i></i><i></i><i></i><i></i>
+            <canvas width="500" height="452" tabindex="0" role="application" aria-label="3D-кольцо. Вращай пальцем, мышью или стрелками. Home возвращает исходный вид."></canvas>
+          </div>
+          <div class="legend">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/></svg>Потяни, чтобы вращать</span>
+            <button id="reset" title="Вернуть исходный ракурс" aria-label="Вернуть исходный ракурс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1 6"/></svg></button>
+          </div>
+        </div>
+      </section>
+      <ul class="services" aria-label="Услуги">
+        <li>Веб-сайты</li><li>Лендинги</li><li>Telegram-боты</li>
+      </ul>
+    </main>
+    <main id="repository-view" hidden>
+      <div class="repo-heading">
+        <h1 tabindex="-1"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</h1>
+        <a href="https://github.com/leemoscow19-source" target="_blank" rel="noopener noreferrer">Профиль на GitHub</a>
+      </div>
+      <p class="label">@leemoscow19-source</p>
+      <h2>Публичные репозитории</h2>
+      <ul id="repo-list">
+        <li><a href="https://github.com/leemoscow19-source/SSS" target="_blank" rel="noopener noreferrer">Личный сайт</a></li>
+      </ul>
+      <a class="repo-all" href="https://github.com/leemoscow19-source?tab=repositories" target="_blank" rel="noopener noreferrer">Все репозитории на GitHub</a>
+    </main>
+  </div>
+
+  <dialog aria-labelledby="project-title">
+    <div class="panel">
+      <div class="bar">
+        <button id="back" hidden aria-label="К выбору просмотра"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2 id="project-title" tabindex="-1">Мои проекты</h2>
+        <button id="close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+      <div id="options">
+        <button id="browse"><svg aria-hidden="true"><use href="#tiles"/></svg><span>Смотреть на сайте<small>Превью, ссылки и отзывы</small></span></button>
+        <a href="#repos"><svg aria-hidden="true"><use href="#github"/></svg><span>Открыть GitHub<small>Репозитории и исходный код</small></span></a>
+      </div>
+      <div id="gallery" hidden>
+        <div id="empty">
+          <svg viewBox="0 0 160 102" aria-hidden="true">
+            <path d="M10 55l70-34 70 34-70 34Z" opacity=".22" transform="translate(0 11)"/>
+            <path d="M10 55l70-34 70 34-70 34Z" opacity=".5"/>
+            <path d="M10 44 80 10l70 34-70 34Z" fill="#192116"/>
+            <path d="m27 36 70 34M44 28l70 34" opacity=".5"/>
+            <path d="m105 14 2-7 2 7 7 2-7 2-2 7-2-7-7-2z" fill="currentColor"/>
+          </svg>
+          <h3>Скоро здесь появятся работы</h3>
+          <p>Пока можно заглянуть в мои репозитории на <a href="#repos">GitHub</a>.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <template id="project">
+    <article>
+      <a class="preview" target="_blank" rel="noopener"><img loading="lazy" alt=""></a>
+      <div class="project-info">
+        <h3></h3>
+        <p></p>
+        <a class="visit" target="_blank" rel="noopener">Открыть сайт</a>
+        <details><summary>Отзывы</summary></details>
+      </div>
+    </article>
+  </template>
+  <dialog id="contact" aria-labelledby="contact-title">
+    <form method="dialog" class="panel">
+      <div class="bar">
+        <h2 id="contact-title">Обсудить проект</h2>
+        <button aria-label="Закрыть" style="margin-left:auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+      <p>Напишите мне в Telegram</p>
+      <strong id="handle">@sinanooi</strong>
+      <a class="button primary" href="https://t.me/sinanooi">Открыть Telegram</a>
+      <button type="button" class="button" id="copy-handle" aria-live="polite">Скопировать ник</button>
+    </form>
+  </dialog>
+  <script src="contact.js"></script>
+</body>
+</html>
